@@ -2,6 +2,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/navigation";
 import { Sparkles, Phone, Mail, MapPin, Facebook } from "lucide-react";
 import { Logo } from "./Logo";
+import { FooterSocialLinks } from "../ui/socialMediaData";
 
 export function Footer({ locale }: { locale: string }) {
   const t = useTranslations("common");
@@ -34,17 +35,7 @@ export function Footer({ locale }: { locale: string }) {
             <p className="max-w-md text-sm leading-relaxed text-ink-mutedLight dark:text-ink-mutedDark">
               {t("tagline")}
             </p>
-            <div className="flex items-center gap-3 pt-2">
-              <a
-                href="https://facebook.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook Page"
-                className="flex h-9 w-9 items-center justify-center rounded-md border border-borderLight bg-surface-light text-ink-mutedLight transition-colors hover:border-accent hover:text-accent dark:border-borderDark dark:bg-surface-dark dark:text-ink-mutedDark dark:hover:border-accent-dark dark:hover:text-accent-dark"
-              >
-                <Facebook className="h-4 w-4" />
-              </a>
-            </div>
+             <FooterSocialLinks />
           </div>
 
 {/* middlte */}
@@ -101,6 +92,8 @@ export function Footer({ locale }: { locale: string }) {
             </ul>
           </div>
         </div>
+
+     
 
 {/* copy right section */}
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-borderLight pt-8 text-xs text-ink-mutedLight dark:border-borderDark dark:text-ink-mutedDark sm:flex-row">
