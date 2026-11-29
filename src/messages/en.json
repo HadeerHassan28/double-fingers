@@ -13,13 +13,14 @@
     "readMore": "Project Details",
     "viewAllProjects": "View All Projects",
     "requestConsultation": "Request Engineering Consultation",
-    "developedBy": "Developed by Hadeer",
+    "developedBy": "Developed by ",
     "allRightsReserved": "All rights reserved",
     "comingSoonTeaser": "Coming soon: smarter, simpler tools to follow your fit-out step by step with Double Fingers.",
-    "phone": "+20 100 123 4567",
-    "email": "info@doublefingers.com",
-    "address": "New Cairo - 5th Settlement, Egypt",
-    "workingHours": "Sat - Thu: 9:00 AM - 6:00 PM"
+       "phone1": "+20 115 597 7335",
+    "phone2": "+20 109 926 0050",
+    "email": "[EMAIL_ADDRESS]",
+    "address": "12 Faculty Members' Square - Dokki - Cairo - Egypt",
+    "workingHours": "Sun - Thu: 9:00 AM - 5:00 PM"
   },
   "nav": {
     "home": "Home",

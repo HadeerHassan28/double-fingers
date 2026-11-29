@@ -47,6 +47,7 @@ export function Footer({ locale }: { locale: string }) {
             </div>
           </div>
 
+{/* middlte */}
           <div>
             <h4 className="text-sm font-bold uppercase tracking-wider text-ink-light dark:text-ink-dark">
               {tn("services")}
@@ -75,6 +76,7 @@ export function Footer({ locale }: { locale: string }) {
             </ul>
           </div>
 
+{/* contact */}
           <div>
             <h4 className="text-sm font-bold uppercase tracking-wider text-ink-light dark:text-ink-dark">
               {t("contactUs")}
@@ -82,7 +84,11 @@ export function Footer({ locale }: { locale: string }) {
             <ul className="mt-4 space-y-3 text-sm text-ink-mutedLight dark:text-ink-mutedDark">
               <li className="flex items-center gap-2">
                 <Phone className="h-4 w-4 text-accent" />
-                <span dir="ltr">{t("phone")}</span>
+                <span dir="ltr">{t("phone1")}</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <Phone className="h-4 w-4 text-accent" />
+                <span dir="ltr">{t("phone2")}</span>
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="h-4 w-4 text-accent" />
@@ -96,10 +102,19 @@ export function Footer({ locale }: { locale: string }) {
           </div>
         </div>
 
+{/* copy right section */}
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-borderLight pt-8 text-xs text-ink-mutedLight dark:border-borderDark dark:text-ink-mutedDark sm:flex-row">
           <p>© {year} Double Fingers. {t("allRightsReserved")}.</p>
           <p className="font-medium tracking-wide text-ink-light dark:text-ink-dark">
             {t("developedBy")}
+            <Link
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://new-portfolio-awyy.vercel.app/"
+              className="hover:text-gray-400 cursor-pointer underline underline-offset-2"
+            >
+            <span>{" "}</span> <span className="text-black dark:text-white">Hadeer</span>
+            </Link>
           </p>
         </div>
       </div>

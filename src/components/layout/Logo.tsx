@@ -12,12 +12,12 @@ export function Logo({ locale = "ar", className = "" }: LogoProps) {
 
   return (
     <Link href="/" className={`group flex items-center gap-3 ${className}`}>
-      <div className="relative h-11 w-11 flex-shrink-0 overflow-hidden rounded-md border border-borderLight bg-surface-light p-1 shadow-sm transition-colors group-hover:border-accent dark:border-borderDark dark:bg-surface-dark">
+      <div className="relative h-12 w-12 flex-shrink-0 overflow-hidden  bg-surface-light p-1 shadow-sm transition-colors group-hover:border-accent dark:border-borderDark dark:bg-surface-dark">
         <Image
-          src="/logo.png"
+          src="/logo2.png"
           alt="Double Fingers Logo"
-          width={44}
-          height={44}
+          width={50}
+          height={50}
           loading="lazy"
           placeholder="blur"
           blurDataURL={defaultBlurDataUrl}
