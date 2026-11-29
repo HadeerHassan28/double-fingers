@@ -3,8 +3,11 @@ import "./globals.css";
 
 export default function RootNotFound() {
   return (
-    <html lang="ar" dir="rtl">
-      <body className="flex min-h-screen flex-col items-center justify-center bg-[#141312] text-[#F5F3EF] selection:bg-[#F5BE18] selection:text-[#141312]">
+    <html lang="ar" dir="rtl" suppressHydrationWarning>
+      <body
+        suppressHydrationWarning
+        className="flex min-h-screen flex-col items-center justify-center bg-[#141312] text-[#F5F3EF] selection:bg-[#F5BE18] selection:text-[#141312]"
+      >
         <div className="text-center px-4">
           <span className="font-mono text-7xl font-black text-[#F5BE18]">404</span>
           <h1 className="mt-4 text-2xl font-bold">

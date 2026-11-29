@@ -63,6 +63,7 @@ export default async function LocaleLayout({
       suppressHydrationWarning
     >
       <body
+        suppressHydrationWarning
         className={`min-h-screen bg-canvas-light text-ink-light dark:bg-canvas-dark dark:text-ink-dark selection:bg-accent selection:text-surface-dark ${
           isArabic ? "font-arabic" : "font-sans"
         }`}

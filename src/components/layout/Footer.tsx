@@ -96,7 +96,7 @@ export function Footer({ locale }: { locale: string }) {
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-borderLight pt-8 text-xs text-ink-mutedLight dark:border-borderDark dark:text-ink-mutedDark sm:flex-row">
-          <p>© {year} Double Fingers. {t("allRightsReserved")}.</p>
+          <p>© <span suppressHydrationWarning>{year}</span> Double Fingers. {t("allRightsReserved")}.</p>
           <p className="font-medium tracking-wide text-ink-light dark:text-ink-dark">
             {t("developedBy")}
             <Link
