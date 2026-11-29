@@ -19,6 +19,7 @@ export function Navbar({ locale }: NavbarProps) {
 
   const navLinks = [
     { href: "/", label: t("home") },
+    { href: "/about", label: t("about") },
     { href: "/services", label: t("services") },
     { href: "/projects", label: t("projects") },
     { href: "/contact", label: t("contact") },
@@ -30,7 +31,7 @@ export function Navbar({ locale }: NavbarProps) {
         <Logo locale={locale} />
 
         {/* Desktop Navigation */}
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav className="hidden items-center gap-7 lg:gap-8 md:flex">
           {navLinks.map((item) => {
             const isActive =
               item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);

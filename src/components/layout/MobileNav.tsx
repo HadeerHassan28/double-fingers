@@ -16,6 +16,7 @@ export function MobileNav({ locale }: { locale: string }) {
 
   const navLinks = [
     { href: "/", label: t("home") },
+    { href: "/about", label: t("about") },
     { href: "/services", label: t("services") },
     { href: "/projects", label: t("projects") },
     { href: "/contact", label: t("contact") },

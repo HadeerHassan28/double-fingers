@@ -8,28 +8,33 @@
 ## 🌐 Localization & Deployment Rules (Vercel & Local)
 - **Primary Language Default:** Arabic (`ar`, `dir="rtl"`, Cairo font) is **ALWAYS** the default primary language on initial entry in both local and production/Vercel deployments unless the user explicitly switches to English (`en`, `dir="ltr"`, Inter font).
 - **No Browser Header Overrides:** Disable automatic browser `Accept-Language` override (`localeDetection: false` in `routing.ts`) so first-time visitors always see Arabic.
-- **Preference Persistence:** Persist explicit language switches in `NEXT_LOCALE` cookie and `localStorage` so returning visitors retain their choice.
+- **Preference Persistence:** Persist explicit language switches in `NEXT_LOCALE` cookie and `localStorage`.
 - **Navigation:** Always use localized navigation hooks and components from `@/navigation` (`Link`, `useRouter`, `usePathname`), NEVER standard `next/link`.
 
-## 🛠️ Architecture & Tech Stack
+## 🛠️ Architecture & Routing Structure
 - **Framework:** Next.js (App Router) with TypeScript strict mode.
-- **Styling:** Tailwind CSS with Warm Architectural & Editorial design system and dynamic Dark/Light themes (`next-themes`).
-- **Icons:** `lucide-react`.
-- **Animations:** Motion (`framer-motion`) for smooth scroll animations, architectural card hover transitions, theme toggling, and tab switching.
-- **Routing Structure:** Root layout at `src/app/layout.tsx` returning children; localized layout at `src/app/[locale]/layout.tsx` containing `<html>` and `<body>` tags with dynamic `dir="rtl|ltr"` and `lang="ar|en"`.
+- **Routing Pages:**
+  - `/[locale]` (Landing Page with fixed subtle `logo2` background and CTA to `/contact`)
+  - `/[locale]/about` (Brand story, mission, vision, and core engineering values)
+  - `/[locale]/services` (Villa, Apartment, and Office fit-out packages)
+  - `/[locale]/projects` and `/[locale]/projects/[id]` (Portfolio gallery & details)
+  - `/[locale]/contact` (Dedicated contact details and site assessment booking form)
+- **Layouts:** Root layout at `src/app/layout.tsx` returning children; localized layout at `src/app/[locale]/layout.tsx` with dynamic `<html>` and `<body>` tags.
+
+## 🖼️ Background & Landing Page Rules
+- **Fixed `logo2` Background:** The landing page features `logo2.png` in a fixed non-scrolling background layer (`fixed inset-0 pointer-events-none`) with low opacity (`opacity-[0.04] dark:opacity-[0.07]`) to preserve contrast and never obstruct clicks.
+- **Landing CTA:** The landing page does not contain an embedded form; it renders a prominent architectural CTA linking directly to `/contact`.
+
+## 🔎 SEO & Structured Data
+- Every page must have unique localized `generateMetadata` via `buildPageMetadata` (`alternates` canonical/hreflang, OpenGraph, Twitter).
+- Global technical SEO: `src/app/sitemap.ts`, `src/app/robots.ts`, and `JsonLd` schema in root localized layout.
 
 ## 🎨 Design System & Theme Rules
 - **Brand Identity:** Double Fingers (Logo text: "double fingers", Tagline: "We build your dreams").
 - **Design Style:** Warm Architectural & Editorial (clean layouts, balanced grid spacing, crisp architectural cards, zero unnecessary blur/glassmorphism).
-- **Light Mode:** Warm Off-White canvas (`#FAF8F5`), crisp white cards (`#FFFFFF`), charcoal text (`#23211F`), primary accent yellow (`#EAB308` / `#D99B00`).
-- **Dark Mode:** Deep warm charcoal canvas (`#141312`), dark surfaces (`#1E1C1A`), off-white text (`#F5F3EF`), vibrant warm yellow accent (`#F5BE18`).
+- **Light Mode:** Canvas `#FAF8F5`, cards `#FFFFFF`, text `#23211F`, accent `#EAB308` / `#D99B00`.
+- **Dark Mode:** Canvas `#141312`, surfaces `#1E1C1A`, text `#F5F3EF`, accent `#F5BE18`.
 
 ## ⚡ Performance & Lazy Loading
 - Strict lazy loading for all images using Next.js `Image` component (`loading="lazy"`).
 - Responsive imagery with BlurDataURL/placeholders.
-- High-quality architectural layout grids for portfolio images.
-
-## ✍️ Coding Standards
-- Write clean, type-safe TypeScript code without `any`.
-- Always mark interactive components with `'use client'`.
-- All forms must have validation and server actions/endpoints for site visit assessment.

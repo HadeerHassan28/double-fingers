@@ -1,10 +1,34 @@
+import type { Metadata } from "next";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { Phone, Mail, MapPin, Clock, MessageSquare } from "lucide-react";
+import { buildPageMetadata } from "@/utils/seo";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { SiteVisitForm } from "@/components/forms/SiteVisitForm";
 
 interface ContactPageProps {
   params: Promise<{ locale: string }>;
+}
+
+export async function generateMetadata({
+  params,
+}: ContactPageProps): Promise<Metadata> {
+  const { locale } = await params;
+  const isArabic = locale === "ar";
+
+  const title = isArabic
+    ? "تواصل معنا واحجز معاينة | Double Fingers"
+    : "Contact Us & Book a Visit | Double Fingers";
+
+  const description = isArabic
+    ? "تواصل مع فريق Double Fingers الهندسي لحجز معاينة موقعك لمشروعات الفلل، الشقق الفاخرة، أو المقرات الإدارية في القاهرة والمدن الجديدة."
+    : "Contact Double Fingers engineering team to book a site visit for your villa, apartment, or commercial office fit-out in Cairo and beyond.";
+
+  return buildPageMetadata({
+    locale,
+    pathname: "/contact",
+    title,
+    description,
+  });
 }
 
 export default async function ContactPage({ params }: ContactPageProps) {
@@ -16,21 +40,27 @@ export default async function ContactPage({ params }: ContactPageProps) {
   const contactDetails = [
     {
       icon: Phone,
-      title: locale === "ar" ? "الهاتف المباشر" : "Direct Phone",
-      value: tc("phone"),
-      link: "tel:+201001234567",
+      title: locale === "ar" ? "الهاتف المباشر 1" : "Direct Phone 1",
+      value: tc("phone1"),
+      link: `tel:${tc("phone1").replace(/\s+/g, "")}`,
+    },
+    {
+      icon: Phone,
+      title: locale === "ar" ? "الهاتف المباشر 2" : "Direct Phone 2",
+      value: tc("phone2"),
+      link: `tel:${tc("phone2").replace(/\s+/g, "")}`,
     },
     {
       icon: MessageSquare,
       title: locale === "ar" ? "واتساب هندسي" : "WhatsApp",
-      value: "+20 100 123 4567",
-      link: "https://wa.me/201001234567",
+      value: tc("phone1"),
+      link: "https://wa.me/201155977335",
     },
     {
       icon: Mail,
       title: locale === "ar" ? "البريد الإلكتروني" : "Email",
       value: tc("email"),
-      link: "mailto:info@doublefingers.com",
+      link: `mailto:${tc("email")}`,
     },
     {
       icon: Clock,

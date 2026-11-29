@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/navigation";
-import { Sparkles, Phone, Mail, MapPin, Facebook } from "lucide-react";
+import { Sparkles, Phone, Mail, MapPin } from "lucide-react";
 import { Logo } from "./Logo";
 import { FooterSocialLinks } from "../ui/socialMediaData";
 
@@ -11,7 +11,6 @@ export function Footer({ locale }: { locale: string }) {
 
   return (
     <footer className="border-t border-borderLight bg-surface-mutedLight transition-colors dark:border-borderDark dark:bg-surface-mutedDark">
-      {/* Smart Tool Teaser Banner */}
       <div className="border-b border-borderLight bg-surface-light py-5 dark:border-borderDark dark:bg-surface-dark">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
@@ -35,15 +34,19 @@ export function Footer({ locale }: { locale: string }) {
             <p className="max-w-md text-sm leading-relaxed text-ink-mutedLight dark:text-ink-mutedDark">
               {t("tagline")}
             </p>
-             <FooterSocialLinks />
+            <FooterSocialLinks />
           </div>
 
-{/* middlte */}
           <div>
             <h4 className="text-sm font-bold uppercase tracking-wider text-ink-light dark:text-ink-dark">
               {tn("services")}
             </h4>
             <ul className="mt-4 space-y-2.5 text-sm text-ink-mutedLight dark:text-ink-mutedDark">
+              <li>
+                <Link href="/about" className="hover:text-accent dark:hover:text-accent-dark transition-colors font-medium">
+                  {tn("about")}
+                </Link>
+              </li>
               <li>
                 <Link href="/services#villas" className="hover:text-accent dark:hover:text-accent-dark transition-colors">
                   {t("villas")}
@@ -67,7 +70,6 @@ export function Footer({ locale }: { locale: string }) {
             </ul>
           </div>
 
-{/* contact */}
           <div>
             <h4 className="text-sm font-bold uppercase tracking-wider text-ink-light dark:text-ink-dark">
               {t("contactUs")}
@@ -93,9 +95,6 @@ export function Footer({ locale }: { locale: string }) {
           </div>
         </div>
 
-     
-
-{/* copy right section */}
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-borderLight pt-8 text-xs text-ink-mutedLight dark:border-borderDark dark:text-ink-mutedDark sm:flex-row">
           <p>© {year} Double Fingers. {t("allRightsReserved")}.</p>
           <p className="font-medium tracking-wide text-ink-light dark:text-ink-dark">
@@ -106,7 +105,7 @@ export function Footer({ locale }: { locale: string }) {
               href="https://new-portfolio-awyy.vercel.app/"
               className="hover:text-gray-400 cursor-pointer underline underline-offset-2"
             >
-            <span>{" "}</span> <span className="text-black dark:text-white">Hadeer</span>
+              <span>{" "}</span> <span className="text-black dark:text-white">Hadeer</span>
             </Link>
           </p>
         </div>

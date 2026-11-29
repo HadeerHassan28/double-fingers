@@ -7,6 +7,7 @@ import { routing } from "@/i18n/routing";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { JsonLd } from "@/components/seo/JsonLd";
 import "../globals.css";
 
 const inter = Inter({
@@ -68,6 +69,7 @@ export default async function LocaleLayout({
       >
         <ThemeProvider>
           <NextIntlClientProvider messages={messages} locale={locale}>
+            <JsonLd locale={locale} />
             <div className="flex min-h-screen flex-col">
               <Navbar locale={locale} />
               <main className="flex-1">{children}</main>

@@ -7,8 +7,10 @@
   - Arabic (`ar`, `dir="rtl"`, Cairo font) is ALWAYS the default primary language on initial visit (local & Vercel production).
   - `localeDetection: false` in `src/i18n/routing.ts` prevents browser Accept-Language overrides.
   - Manual switches to `en` or `ar` persist in `NEXT_LOCALE` cookie and `localStorage`.
+- Pages: `/` (Landing), `/about` (About Us), `/services` (Services), `/projects` (Portfolio), `/contact` (Contact & Booking).
+- Landing Page: Fixed `logo2` subtle background (`opacity-[0.04] dark:opacity-[0.07]`, `pointer-events-none`), CTA section linking to `/contact` (no embedded form).
+- SEO: Every page has localized `generateMetadata`, canonicals/hreflangs, OpenGraph/Twitter tags, plus `sitemap.ts`, `robots.ts`, and `JsonLd`.
 - Theme:
   - Light: Canvas #FAF8F5, Card #FFFFFF, Text #23211F, Accent #EAB308 / #D99B00
   - Dark: Canvas #141312, Card #1E1C1A, Text #F5F3EF, Accent #F5BE18
 - Performance: Lazy load all images (`loading="lazy"`), BlurDataURL placeholders.
-- Clean architectural cards, editorial aesthetics, robust Server Actions.

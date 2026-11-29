@@ -1,10 +1,33 @@
-import { setRequestLocale } from "next-intl/server";
-import { getTranslations } from "next-intl/server";
+import type { Metadata } from "next";
+import { setRequestLocale, getTranslations } from "next-intl/server";
+import { buildPageMetadata } from "@/utils/seo";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ServiceDetailCard } from "@/components/services/ServiceDetailCard";
 
 interface ServicesPageProps {
   params: Promise<{ locale: string }>;
+}
+
+export async function generateMetadata({
+  params,
+}: ServicesPageProps): Promise<Metadata> {
+  const { locale } = await params;
+  const isArabic = locale === "ar";
+
+  const title = isArabic
+    ? "خدمات التشطيب والتنفيذ المعماري | Double Fingers"
+    : "Fit-Out & Execution Services | Double Fingers";
+
+  const description = isArabic
+    ? "باقات تشطيب متكاملة للفلل والقصور، الشقق الفاخرة، والمقرات الإدارية والشركات بإشراف هندسي دقيق وتسليم مفتاح."
+    : "Turnkey fit-out packages for luxury villas, apartments, and corporate offices with architectural rigor and guaranteed delivery.";
+
+  return buildPageMetadata({
+    locale,
+    pathname: "/services",
+    title,
+    description,
+  });
 }
 
 export default async function ServicesPage({ params }: ServicesPageProps) {
